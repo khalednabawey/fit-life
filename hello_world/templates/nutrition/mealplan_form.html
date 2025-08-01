@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-card">
+    <h2 class="auth-title">Create/Edit Meal Plan</h2>
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="auth-btn-primary">Save</button>
+    </form>
+    <p class="auth-link"><a href="{% url 'mealplan_list' %}">&larr; Back to Meal Plans</a></p>
+</div>
+{% endblock %}

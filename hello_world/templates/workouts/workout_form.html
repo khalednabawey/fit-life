@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="workout-form-frame">
+    <div class="workout-form-card">
+        <h2 class="workout-form-title">Create/Edit Workout</h2>
+        <form method="post" class="workout-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="auth-btn-primary">Save</button>
+        </form>
+        <a href="{% url 'workout_list' %}" class="workout-form-back">&larr; Back to Workouts</a>
+    </div>
+</div>
+{% endblock %}

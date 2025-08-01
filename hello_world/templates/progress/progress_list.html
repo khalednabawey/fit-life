@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="progress-list-hero">
+    <h1 class="progress-list-title">Progress Tracking</h1>
+    <p class="progress-list-subtitle">Track your fitness journey with weight, body fat percentage, and notes.</p>
+    <a href="{% url 'progress_create' %}" class="signup-btn create-progress-btn">+ Add Progress Entry</a>
+</div>
+<div class="progress-grid">
+    {% for entry in entries %}
+    <div class="progress-card">
+        <div class="progress-card-body">
+            <div class="progress-card-header">
+                <h2 class="progress-card-title">Progress Entry</h2>
+                <span class="progress-badge">{{ entry.date|date:"M d, Y" }}</span>
+            </div>
+            <div class="progress-meta">
+                <div><span class="meta-label">Weight</span><span class="meta-value">{{ entry.weight_kg }} kg</span></div>
+                <div><span class="meta-label">Body Fat</span><span class="meta-value">{{ entry.body_fat_percent }}%</span></div>
+            </div>
+            {% if entry.notes %}
+            <p class="progress-card-desc">{{ entry.notes }}</p>
+            {% endif %}
+        </div>
+    </div>
+    {% empty %}
+    <div class="progress-empty">
+        <p>No progress entries yet. Start tracking your fitness journey!</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

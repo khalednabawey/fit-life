@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="workout-detail-hero">
+    <div class="workout-detail-card">
+        <h2 class="workout-detail-title">{{ workout.name }}</h2>
+        <p class="workout-detail-desc">{{ workout.description }}</p>
+        <div class="workout-detail-meta">
+            <span class="meta-label">Date:</span> <span class="meta-value">{{ workout.date }}</span>
+        </div>
+        <h3 class="workout-detail-subtitle">Exercises</h3>
+        <ul class="workout-detail-exercises">
+            {% for exercise in exercises %}
+                <li><span class="exercise-name">{{ exercise.name }}</span>: <span class="exercise-sets">{{ exercise.sets }} sets</span> x <span class="exercise-reps">{{ exercise.reps }} reps</span> {% if exercise.weight_kg %}<span class="exercise-weight">({{ exercise.weight_kg }} kg)</span>{% endif %}</li>
+            {% empty %}
+                <li class="no-exercises">No exercises yet.</li>
+            {% endfor %}
+        </ul>
+        <div class="workout-detail-actions">
+            <a href="{% url 'exercise_add' workout.pk %}" class="signup-btn workout-detail-btn">+ Add Exercise</a>
+            <a href="{% url 'workout_list' %}" class="workout-detail-back">&larr; Back to Workouts</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

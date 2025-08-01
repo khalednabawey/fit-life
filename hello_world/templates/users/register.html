@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-card">
+    <div class="auth-card-header">
+        <span class="icon-dumbbell">🏋️‍♂️</span>
+        <h2 class="auth-title">Register</h2>
+    </div>
+    <form method="post" id="register-form" class="auth-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        {% if form.errors %}
+            <ul class="error">
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <li>{{ field.label }}: {{ error }}</li>
+                {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+        <div id="password-error" class="error" style="display:none;">Passwords do not match.</div>
+        <button type="submit" class="auth-btn-primary">Register</button>
+    </form>
+    <p class="auth-link">Already have an account? <a href="{% url 'login' %}">Login here</a>.</p>
+</div>
+<script>
+    const form = document.getElementById('register-form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            const password1 = document.getElementById('id_password1');
+            const password2 = document.getElementById('id_password2');
+            if (password1 && password2 && password1.value !== password2.value) {
+                document.getElementById('password-error').style.display = 'block';
+                e.preventDefault();
+            } else {
+                document.getElementById('password-error').style.display = 'none';
+            }
+        });
+    }
+</script>
+{% endblock %}

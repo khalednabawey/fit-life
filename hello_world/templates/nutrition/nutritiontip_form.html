@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class = "auth-card">
+    <h2 class = "auth-title">Add Nutrition Tip</h2>
+    <form method="post" class = "auth-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save</button>
+    </form>
+    <p class = "auth-link">
+        <a href="{% url 'nutritiontip_list' %}">&larr; Back to Nutrition Tips</a>
+    </p>
+</div>
+{% endblock %}

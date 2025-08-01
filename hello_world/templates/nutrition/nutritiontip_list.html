@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="nutrition-list-hero">
+    <h1 class="nutrition-list-title">Nutrition Tips</h1>
+    <p class="nutrition-list-subtitle">Expert nutrition tips to help you eat smarter and boost your results.</p>
+    <a href="{% url 'nutritiontip_create' %}" class="signup-btn create-mealplan-btn">+ Add Nutrition Tip</a>
+</div>
+<div class="nutrition-grid">
+    {% for tip in tips %}
+    <div class="nutrition-card">
+        <div class="nutrition-card-body">
+            <div class="nutrition-card-header">
+                <h2 class="nutrition-card-title">{{ tip.title }}</h2>
+                <span class="nutrition-badge">{{ tip.created_at|date:'Y-m-d' }}</span>
+            </div>
+            <p class="nutrition-card-desc">{{ tip.content }}</p>
+        </div>
+    </div>
+    {% empty %}
+    <p>No nutrition tips yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

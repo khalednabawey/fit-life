@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="nutrition-list-hero">
+    <h1 class="nutrition-list-title">Meal Plans</h1>
+    <p class="nutrition-list-subtitle">Personalized meal plans to fuel your fitness journey and help you reach your goals.</p>
+    <a href="{% url 'mealplan_create' %}" class="signup-btn create-mealplan-btn">+ Create Meal Plan</a>
+</div>
+<div class="nutrition-grid">
+    {% for mealplan in mealplans %}
+    <div class="nutrition-card">
+        <div class="nutrition-card-body">
+            <div class="nutrition-card-header">
+                <h2 class="nutrition-card-title">{{ mealplan.name }}</h2>
+                <span class="nutrition-badge">{{ mealplan.date }}</span>
+            </div>
+            <p class="nutrition-card-desc">{{ mealplan.description }}</p>
+        </div>
+    </div>
+    {% empty %}
+    <p>No meal plans yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% load django_browser_reload %}
+{% load static %}
+
+{% block title %}Home | FitLife{% endblock %}
+
+{% block content %}
+<div class="homepage-hero">
+    <div class="hero-content">
+        <h1 class="hero-title"><strong>Transform Your Body,<br>Transform Your Life</strong></h1>
+        <p class="hero-subtitle">
+            Personalized workout plans, nutrition guidance, and progress tracking to help you achieve your fitness goals.
+        </p>
+        {% if not user.is_authenticated %}
+        <div class="hero-buttons">
+            <a href="{% url 'register' %}" class="hero-btn-primary">Get Started &rarr;</a>
+            <a href="/workouts/" class="hero-btn-secondary">Learn More</a>
+        </div>
+        {% endif %}
+    </div>
+    <div class="hero-image">
+        <span class="icon-dumbbell">🏋️‍♂️</span>
+    </div>
+</div>
+
+<!-- New Features Section -->
+<section class="fitlife-features-section">
+    <h2 class="features-title">Everything You Need</h2>
+    <p class="features-subtitle">
+        Our platform provides all the tools you need to reach your fitness goals, from workout plans to nutrition guidance.
+    </p>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">💪</div>
+            <div>
+                <h3>Personalized Workout Plans</h3>
+                <p>Customized workout routines based on your goals, fitness level, and available equipment.</p>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🥗</div>
+            <div>
+                <h3>Nutrition Guidance</h3>
+                <p>Meal plans and recipes tailored to your dietary preferences and fitness goals.</p>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <div>
+                <h3>Progress Tracking</h3>
+                <p>Track your workouts, measurements, and achievements to stay motivated and see your progress.</p>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🤝</div>
+            <div>
+                <h3>Community Support</h3>
+                <p>Join a supportive community to share your journey and stay accountable.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* Add to your main CSS file */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 32px 0;
+}
+
+.feature-card {
+    background: #1c2a5c;
+    border-radius: 16px;
+    padding: 32px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    border: 1px solid #284080;
+    box-shadow: 0 2px 8px 0 rgba(0,0,0,0.05);
+}
+
+.feature-icon {
+    font-size: 2.2rem;
+    margin-top: 4px;
+}
+
+.feature-card h3 {
+    color: #fff;
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+}
+
+.feature-card p {
+    color: #cfe3ff;
+    font-size: 1rem;
+}
+
+.features-title {
+    text-align: center;
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #8ecaff;
+    margin-bottom: 10px;
+    margin-top: 35px;
+    letter-spacing: 0.01em;
+}
+
+.features-subtitle {
+    text-align: center;
+    font-size: 1.25rem;
+    color: #cfe3ff;
+    margin-bottom: 40px;
+    margin-top: 0;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="workout-list-hero">
+    <h1 class="workout-list-title">Workout Plans</h1>
+    <p class="workout-list-subtitle">Discover workout plans tailored to your fitness level, goals, and available equipment.</p>
+    <a href="{% url 'workout_create' %}" class="create-workout-btn">+ Create Workout</a>
+</div>
+<div class="workout-grid">
+    {% for workout in workouts %}
+    <div class="workout-card">
+        <div class="workout-card-img">
+            <span class="workout-img-placeholder">🏋️‍♂️</span>
+        </div>
+        <div class="workout-card-body">
+            <div class="workout-card-header">
+                <h2 class="workout-card-title">{{ workout.name }}</h2>
+                {% if workout.level %}<span class="workout-badge">{{ workout.level }}</span>{% endif %}
+            </div>
+            <p class="workout-card-desc">{{ workout.description }}</p>
+            <div class="workout-tags">
+                {% for tag in workout.tags.all %}
+                    <span class="workout-tag">{{ tag.name }}</span>
+                {% endfor %}
+            </div>
+            <div class="workout-meta">
+                <div><span class="meta-label">Duration</span><span class="meta-value">{{ workout.duration }}</span></div>
+                <div><span class="meta-label">Workouts/Week</span><span class="meta-value">{{ workout.workouts_per_week }}</span></div>
+            </div>
+            <a href="{% url 'workout_detail' workout.pk %}" class="workout-view-btn">View Plan &rarr;</a>
+        </div>
+    </div>
+    {% empty %}
+    <p>No workout plans available.</p>
+    {% endfor %}
+</div>
+{% endblock %}

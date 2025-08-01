@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="nutrition-hero">
+    <div class="nutrition-card nutrition-home-card">
+        <h1 class="nutrition-title">Nutrition</h1>
+        <p class="nutrition-desc">Track your meal plans and discover nutrition tips to fuel your fitness journey.</p>
+        <div class="nutrition-actions">
+            <a href="{% url 'mealplan_list' %}" class="signup-btn nutrition-btn">My Meal Plans</a>
+            <a href="{% url 'nutritiontip_list' %}" class="signup-btn nutrition-btn">Nutrition Tips</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

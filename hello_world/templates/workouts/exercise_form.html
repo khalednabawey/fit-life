@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-card">
+    <h2 class="auth-title">Add Exercise to {{ workout.name }}</h2>
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="auth-btn-primary">Add Exercise</button>
+    </form>
+    <p class="auth-link"><a href="{% url 'workout_detail' workout.pk %}">&larr; Back to Workout</a></p>
+</div></div>
+
+
+{% endblock %}
